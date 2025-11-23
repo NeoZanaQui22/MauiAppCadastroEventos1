@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppCadastroEventos.MainPage"
+             Title="Cadastro de Evento"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+
+            <Label Text="Dados do Evento" 
+                   FontSize="22" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" />
+
+            <!-- Nome do Evento -->
+            <Label Text="Nome do Evento:" />
+            <Entry Placeholder="Ex: Workshop de Tech" 
+                   Text="{Binding Nome}" />
+
+            <!-- Local -->
+            <Label Text="Local:" />
+            <Entry Placeholder="Ex: Auditório Principal" 
+                   Text="{Binding Local}" />
+
+            <!-- Data Início -->
+            <Label Text="Data de Início:" />
+            <DatePicker Date="{Binding DataInicio}" 
+                        Format="dd/MM/yyyy" />
+
+            <!-- Data Término -->
+            <Label Text="Data de Término:" />
+            <DatePicker Date="{Binding DataTermino}" 
+                        Format="dd/MM/yyyy" />
+
+            <!-- Número de Participantes -->
+            <Label Text="Número de Participantes:" />
+            <Entry Keyboard="Numeric" 
+                   Placeholder="0" 
+                   Text="{Binding NumeroParticipantes}" />
+
+            <!-- Custo por Participante -->
+            <Label Text="Custo por Participante (R$):" />
+            <Entry Keyboard="Numeric" 
+                   Placeholder="0.00" 
+                   Text="{Binding CustoPorParticipante}" />
+
+            <!-- Botão de Ação -->
+            <Button Text="Cadastrar Evento"
+                    Clicked="OnCadastrarClicked"
+                    Margin="0,20,0,0"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
+
